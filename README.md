@@ -10,7 +10,9 @@ A one-line Yelp review written by a wallet about its owner's spending:
 
 ## How it works
 
-`main.py` writes the entry (146 characters, one line, UTF-8) to
+`main.py` first validates the entry (must be a single line of
+1-199 characters, raising `ValueError` otherwise), then writes it
+(146 characters, one line, UTF-8) to
 `$MAKEFUN_OUTPUT_DIR/entry.txt`, falling back to `/output/entry.txt`,
 and prints it to stdout. No dependencies beyond the Python standard
 library.
